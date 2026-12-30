@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What did they say? · English at sea</title>
+<link rel="stylesheet" href="../assets/sea.css">
+</head>
+<body>
+<script src="../assets/sea.js"></script>
+<script>
+Sea.course({
+ "key": "reported",
+ "kicker": "Practice for your phone",
+ "title": "What did they say?",
+ "lead": "Tell the captain what the platform, the engineer and the office said.",
+ "rounds": [
+  {
+   "id": "say",
+   "name": "Say, tell or ask?",
+   "desc": "He said… · He told me… · He asked me…",
+   "items": [
+    {
+     "ctx": "“The tank is empty.”",
+     "q": "The engineer ___ that the tank was empty.",
+     "opts": [
+      "said",
+      "told",
+      "spoke"
+     ],
+     "a": "said",
+     "why": "<strong>said</strong> + something: he said that… (no person right after it)"
+    },
+    {
+     "ctx": "“The tank is empty.”",
+     "q": "He ___ me that the tank was empty.",
+     "opts": [
+      "told",
+      "said",
+      "spoke"
+     ],
+     "a": "told",
+     "why": "<strong>told</strong> + a person: told me, told him, told us…"
+    },
+    {
+     "ctx": "“Don't move the vessel.”",
+     "q": "The platform ___ us not to move the vessel.",
+     "opts": [
+      "told",
+      "said",
+      "spoke"
+     ],
+     "a": "told",
+     "why": "<strong>told</strong> + a person: told me, told him, told us…"
+    },
+    {
+     "ctx": "“Where is the logbook?”",
+     "q": "The captain ___ me where it was.",
+     "opts": [
+      "asked",
+      "said",
+      "spoke"
+     ],
+     "a": "asked",
+     "why": "<strong>asked</strong> + a person + question: he asked me where…"
+    },
+    {
+     "ctx": "“We need more water.”",
+     "q": "They ___ they needed more water.",
+     "opts": [
+      "said",
+      "told",
+      "asked"
+     ],
+     "a": "said",
+     "why": "<strong>said</strong> + something: he said that… (no person right after it)"
+    },
+    {
+     "ctx": "“It's in the office.”",
+     "q": "I ___ him it was in the office.",
+     "opts": [
+      "told",
+      "said",
+      "asked"
+     ],
+     "a": "told",
+     "why": "<strong>told</strong> + a person: told me, told him, told us…"
+    },
+    {
+     "ctx": "“Are you ready?”",
+     "q": "They ___ me if I was ready.",
+     "opts": [
+      "asked",
+      "said",
+      "told"
+     ],
+     "a": "asked",
+     "why": "<strong>asked</strong> + a person + question: he asked me where…"
+    },
+    {
+     "ctx": "“We only have food for two days.”",
+     "q": "The cook ___ us we only had food for two days.",
+     "opts": [
+      "told",
+      "said",
+      "asked"
+     ],
+     "a": "told",
+     "why": "<strong>told</strong> + a person: told me, told him, told us…"
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "name": "Report it",
+   "desc": "Read what they said and choose the correct report.",
+   "items": [
+    {
+     "bubble": {
+      "who": "The platform",
+      "text": "We need 200 cubic meters of fresh water.",
+      "audio": "audio/l1.mp3"
+     },
+     "q": "How do you report it?",
+     "opts": [
+      "They said they needed 200 cubic meters of fresh water.",
+      "They said me they needed 200 cubic meters of fresh water.",
+      "They say they needed 200 cubic meters of fresh water."
+     ],
+     "a": "They said they needed 200 cubic meters of fresh water.",
+     "why": "need → <strong>needed</strong>. <strong>said</strong>, without “me”."
+    },
+    {
+     "bubble": {
+      "who": "The platform",
+      "text": "What time can you start?",
+      "audio": "audio/l2.mp3"
+     },
+     "q": "How do you report it?",
+     "opts": [
+      "They asked what time we could start.",
+      "They asked what time could we start.",
+      "They said what time we could start."
+     ],
+     "a": "They asked what time we could start.",
+     "why": "can → <strong>could</strong>. Same order as a statement: what time <strong>we could</strong> start."
+    },
+    {
+     "bubble": {
+      "who": "The platform",
+      "text": "Don't move the vessel.",
+      "audio": "audio/l3.mp3"
+     },
+     "q": "How do you report it?",
+     "opts": [
+      "They told us not to move the vessel.",
+      "They told us we don't move the vessel.",
+      "They told us no move the vessel."
+     ],
+     "a": "They told us not to move the vessel.",
+     "why": "Don't + verb → told us <strong>not to</strong> + verb."
+    },
+    {
+     "bubble": {
+      "who": "The platform",
+      "text": "We don't have another hose.",
+      "audio": "audio/l4.mp3"
+     },
+     "q": "How do you report it?",
+     "opts": [
+      "They said they didn't have another hose.",
+      "They told they didn't have another hose.",
+      "They said me they didn't have another hose."
+     ],
+     "a": "They said they didn't have another hose.",
+     "why": "don't have → <strong>didn't have</strong>. <strong>told</strong> needs a person."
+    },
+    {
+     "bubble": {
+      "who": "The captain",
+      "text": "Do you have the last soundings in the logbook?",
+      "audio": "audio/l5.mp3"
+     },
+     "q": "How do you report it?",
+     "opts": [
+      "He asked me if we had the last soundings in the logbook.",
+      "He asked me do we have the last soundings in the logbook.",
+      "He asked to me if we had the last soundings in the logbook."
+     ],
+     "a": "He asked me if we had the last soundings in the logbook.",
+     "why": "Yes/no question → <strong>if</strong>. asked <strong>me</strong>, without “to”."
+    },
+    {
+     "bubble": {
+      "who": "The captain",
+      "text": "Where is the logbook?",
+      "audio": "audio/l6.mp3"
+     },
+     "q": "How do you report it?",
+     "opts": [
+      "He asked me where the logbook was.",
+      "He asked me where was the logbook.",
+      "He said me where the logbook was."
+     ],
+     "a": "He asked me where the logbook was.",
+     "why": "Same order as a statement: where <strong>the logbook was</strong>."
+    },
+    {
+     "bubble": {
+      "who": "The platform",
+      "text": "The crane isn't working.",
+      "audio": "audio/l7.mp3"
+     },
+     "q": "How do you report it?",
+     "opts": [
+      "They told me that the crane wasn't working.",
+      "They said me that the crane wasn't working.",
+      "They told that the crane wasn't working."
+     ],
+     "a": "They told me that the crane wasn't working.",
+     "why": "isn't → <strong>wasn't</strong>. <strong>told me</strong>."
+    },
+    {
+     "bubble": {
+      "who": "The engineer",
+      "text": "Check the valve.",
+      "audio": "audio/l8.mp3"
+     },
+     "q": "How do you report it?",
+     "opts": [
+      "He told me to check the valve.",
+      "He told me check the valve.",
+      "He said me to check the valve."
+     ],
+     "a": "He told me to check the valve.",
+     "why": "Order → told me <strong>to</strong> + verb."
+    },
+    {
+     "bubble": {
+      "who": "The captain",
+      "text": "The quantity is correct.",
+      "audio": "audio/l9.mp3"
+     },
+     "q": "How do you report it?",
+     "opts": [
+      "The captain said that the quantity was correct.",
+      "The captain say that the quantity was correct.",
+      "The captain told that the quantity was correct."
+     ],
+     "a": "The captain said that the quantity was correct.",
+     "why": "In the past: <strong>said</strong>. is → <strong>was</strong>."
+    },
+    {
+     "bubble": {
+      "who": "The platform",
+      "text": "Is your crew ready?",
+      "audio": "audio/l10.mp3"
+     },
+     "q": "How do you report it?",
+     "opts": [
+      "They asked if our crew was ready.",
+      "They asked if was our crew ready.",
+      "They asked was if our crew ready."
+     ],
+     "a": "They asked if our crew was ready.",
+     "why": "Yes/no question → <strong>if our crew was</strong>…"
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "name": "Build the report",
+   "desc": "Put the words in order.",
+   "items": [
+    {
+     "bubble": {
+      "who": "The platform",
+      "text": "What time can you start?",
+      "audio": "audio/l2.mp3"
+     },
+     "build": "They asked what time we could start.",
+     "trap": "can",
+     "why": "can → <strong>could</strong>"
+    },
+    {
+     "bubble": {
+      "who": "The platform",
+      "text": "Don't move the vessel.",
+      "audio": "audio/l3.mp3"
+     },
+     "build": "They told us not to move the vessel.",
+     "trap": "don't",
+     "why": "don't → <strong>not to</strong>"
+    },
+    {
+     "bubble": {
+      "who": "The captain",
+      "text": "Do you have the last soundings in the logbook?",
+      "audio": "audio/l5.mp3"
+     },
+     "build": "He asked me if we had the last soundings in the logbook.",
+     "trap": "do",
+     "why": "No do or did in a report: <strong>if we had</strong>"
+    },
+    {
+     "bubble": {
+      "who": "The engineer",
+      "text": "I don't know.",
+      "audio": "audio/l11.mp3"
+     },
+     "build": "The engineer said he didn't know.",
+     "trap": "told",
+     "why": "<strong>said</strong>, because there is no person after it"
+    },
+    {
+     "bubble": {
+      "who": "The captain",
+      "text": "Show me the last page.",
+      "audio": "audio/l12.mp3"
+     },
+     "build": "The captain told me to show him the last page.",
+     "trap": "said",
+     "why": "Order → <strong>told me to</strong> + verb"
+    },
+    {
+     "bubble": {
+      "who": "The platform",
+      "text": "We don't have another hose.",
+      "audio": "audio/l4.mp3"
+     },
+     "build": "They said they didn't have another hose.",
+     "trap": "don't",
+     "why": "don't have → <strong>didn't have</strong>"
+    },
+    {
+     "bubble": {
+      "who": "The captain",
+      "text": "Why is the tank empty?",
+      "audio": "audio/l13.mp3"
+     },
+     "build": "He asked me why the tank was empty.",
+     "trap": "is",
+     "why": "why <strong>the tank was</strong> empty: same order as a statement"
+    },
+    {
+     "bubble": {
+      "who": "The captain",
+      "text": "Where is the logbook?",
+      "audio": "audio/l6.mp3"
+     },
+     "build": "The captain asked me where the logbook was.",
+     "trap": "is",
+     "why": "where <strong>the logbook was</strong>: same order as a statement"
+    }
+   ]
+  },
+  {
+   "id": "story",
+   "name": "Your story, corrected",
+   "desc": "Sentences from your last classes. Choose the correct one.",
+   "items": [
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "We ran out of fuel near the port on our last trip.",
+      "We run out of fuel near to the port in our last trip.",
+      "We ran out fuel near to the port on our last trip."
+     ],
+     "a": "We ran out of fuel near the port on our last trip.",
+     "why": "<strong>ran out of</strong> · <strong>near</strong> the port, without “to” · <strong>on</strong> our last trip"
+    },
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "We ran out of water after we pumped the cargo water.",
+      "We ran out of water after that we pumped the cargo water.",
+      "We run out of water after we pump the cargo water."
+     ],
+     "a": "We ran out of water after we pumped the cargo water.",
+     "why": "<strong>after we pumped</strong>, without “that”. It's finished: ran, pumped."
+    },
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "We called the platform and waited for two hours.",
+      "We called to the platform and waited for two hours.",
+      "We called the platform and wait for two hours."
+     ],
+     "a": "We called the platform and waited for two hours.",
+     "why": "<strong>called the</strong> platform, without “to”. called… and <strong>waited</strong>."
+    },
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "Nobody went to check it, so I couldn't prove the real quantity.",
+      "Nobody went to check it, so I can prove the real quantity.",
+      "Nobody go to check it, so I couldn't prove the real quantity."
+     ],
+     "a": "Nobody went to check it, so I couldn't prove the real quantity.",
+     "why": "can't → <strong>couldn't</strong>. Nobody <strong>went</strong>."
+    },
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "Three days earlier, we had bad weather.",
+      "Three days earlier, we have bad weather.",
+      "Three days earlier, we had a bad weather condition."
+     ],
+     "a": "Three days earlier, we had bad weather.",
+     "why": "have → <strong>had</strong>. <strong>bad weather</strong>: no “a”, no plural."
+    },
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "We were supposed to have extra water, but we only had two days left.",
+      "We supposed to have extra water, but we only have two days left.",
+      "We were suppose to have extra water, but we only had two days left."
+     ],
+     "a": "We were supposed to have extra water, but we only had two days left.",
+     "why": "<strong>were supposed to</strong> have… but we only <strong>had</strong>…"
+    },
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "How much food is left in the freezer?",
+      "How many food is left in the freezer?",
+      "How much food are left in the freezer?"
+     ],
+     "a": "How much food is left in the freezer?",
+     "why": "<strong>How much</strong> food <strong>is</strong> left: food has no plural here."
+    },
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "The captain was angry because the ABs hadn't done the maintenance.",
+      "The captain was angry because the ABs hadn't did the maintenance.",
+      "The captain was angry because the ABs didn't did the maintenance."
+     ],
+     "a": "The captain was angry because the ABs hadn't done the maintenance.",
+     "why": "hadn't + participle: hadn't <strong>done</strong>"
+    }
+   ]
+  },
+  {
+   "id": "radio",
+   "name": "Listen to the radio",
+   "desc": "Hear the message and choose the report.",
+   "items": [
+    {
+     "listen": true,
+     "audio": "audio/r1.mp3",
+     "text": "Good morning. This is the platform. We need more fuel before noon.",
+     "q": "What did the platform say?",
+     "opts": [
+      "They said they needed more fuel before noon.",
+      "They said they had more fuel at noon.",
+      "They asked if we needed more fuel."
+     ],
+     "a": "They said they needed more fuel before noon.",
+     "why": "“Good morning. This is the platform. We need more fuel before noon.”<br>need → <strong>needed</strong>"
+    },
+    {
+     "listen": true,
+     "audio": "audio/r2.mp3",
+     "text": "Please don't start the pump yet. We're changing the hose.",
+     "q": "What did the platform say?",
+     "opts": [
+      "They told us not to start the pump yet.",
+      "They told us to start the pump now.",
+      "They asked us if the pump was ready."
+     ],
+     "a": "They told us not to start the pump yet.",
+     "why": "“Please don't start the pump yet. We're changing the hose.”<br>don't start → told us <strong>not to</strong> start"
+    },
+    {
+     "listen": true,
+     "audio": "audio/r3.mp3",
+     "text": "How many containers do you have on deck?",
+     "q": "What did the platform say?",
+     "opts": [
+      "They asked how many containers we had on deck.",
+      "They said they had many containers on deck.",
+      "They told us to move the containers."
+     ],
+     "a": "They asked how many containers we had on deck.",
+     "why": "“How many containers do you have on deck?”<br>do you have → how many containers <strong>we had</strong>"
+    },
+    {
+     "listen": true,
+     "audio": "audio/r4.mp3",
+     "text": "The crane operator is having lunch.",
+     "q": "What did the platform say?",
+     "opts": [
+      "They said the crane operator was having lunch.",
+      "They asked where the crane operator was.",
+      "They said the crane operator was ready."
+     ],
+     "a": "They said the crane operator was having lunch.",
+     "why": "“The crane operator is having lunch.”<br>is having → <strong>was having</strong>"
+    },
+    {
+     "listen": true,
+     "audio": "audio/r5.mp3",
+     "text": "Can you come alongside at six?",
+     "q": "What did the platform say?",
+     "opts": [
+      "They asked if we could come alongside at six.",
+      "They told us to come alongside at five.",
+      "They said they could come alongside at six."
+     ],
+     "a": "They asked if we could come alongside at six.",
+     "why": "“Can you come alongside at six?”<br>Can you…? → asked <strong>if we could</strong>…"
+    },
+    {
+     "listen": true,
+     "audio": "audio/r6.mp3",
+     "text": "Check the lashings before you leave.",
+     "q": "What did the platform say?",
+     "opts": [
+      "They told us to check the lashings before we left.",
+      "They said they had checked the lashings.",
+      "They asked if the lashings were new."
+     ],
+     "a": "They told us to check the lashings before we left.",
+     "why": "“Check the lashings before you leave.”<br>Order → told us <strong>to</strong> check"
+    }
+   ]
+  }
+ ],
+ "then": {
+  "label": "Now say it: your homework",
+  "href": "../speaking/#homework"
+ }
+});
+</script>
+</body>
+</html>

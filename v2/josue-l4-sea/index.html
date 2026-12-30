@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>English at sea</title>
+<link rel="stylesheet" href="assets/sea.css">
+</head>
+<body>
+<script src="assets/sea.js"></script>
+<script>
+(function () {
+  var main = Sea.page({ kicker: 'Irvin Romo English Teacher', title: 'English at sea', lead: 'Everything to practice from your phone. No account, no password.', home: false });
+  var w = Sea.wrap(true), box = Sea.el('div', { 'class': 'rounds' }); box.style.marginTop = '22px';
+  [['Homework', 'What did everybody say that night? Record one minute.', 'speaking/#homework'],
+   ['Vocabulary · Week 1', 'On the main deck: 20 words with photo and sound.', 'vocabulary/week-1/'],
+   ['Speak at sea', 'Four missions with your voice.', 'speaking/'],
+   ['What must have happened?', 'must have, might have, should have.', 'must-have/'],
+   ['What did they say?', 'He said, he told me, he asked me.', 'reported-speech/']
+  ].forEach(function (x, i) {
+    var a = Sea.el('a', { 'class': 'round', href: x[2] }, '<span class="n">' + (i + 1) + '</span><span><b>' + x[0] + '</b><span class="d">' + x[1] + '</span></span><span></span>');
+    a.style.textDecoration = 'none'; a.style.color = 'inherit'; box.appendChild(a);
+  });
+  w.appendChild(box); main.appendChild(w);
+})();
+</script>
+</body>
+</html>

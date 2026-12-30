@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Speak at sea · English at sea</title>
+<link rel="stylesheet" href="../assets/sea.css">
+</head>
+<body>
+<script src="../assets/sea.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A = function (f) { return 'audio/' + f + '.mp3'; }, R = function (f) { return '../reported-speech/audio/' + f + '.mp3'; };
+  var k = function (t, re) { return { t: t, re: re }; };
+  var platform = function (id, text) { return { who: 'The platform', text: text, audio: R(id), hide: true }; };
+  var radio = function (id, text) { return { who: 'The platform', text: text, audio: A(id), hide: true }; };
+  var captain = function (id, text) { return { who: 'The captain', text: text, audio: A(id) }; };
+
+  var MISSIONS = [
+    { id: 'story', name: 'The day we ran out of water', desc: 'Tell your story, one sentence at a time.', bye: 'Now tell the whole story without reading. One minute is enough.', steps: [
+      { ask: 'Where did you run out of water, and when?', start: ['We ran out of water near…, on…'], keys: [k('ran out of water', /ran out of (fresh )?water/), k('near the port', /near (the|our|a) port/), k('on our last trip', /on (our|the|my) last trip/)], model: 'We ran out of water near the port on our last trip.', audio: A('s1') },
+      { ask: 'What was the weather like three days earlier?', start: ['Three days earlier, we had…'], keys: [k('three days earlier', /3 days (earlier|before)/), k('we had bad weather', /had (very |really )?(bad|terrible|rough) weather/)], model: 'Three days earlier, we had bad weather.', audio: A('s2') },
+      { ask: 'What did the platform need?', start: ['They said they needed…'], keys: [k('they said they needed', /said (that )?they needed/), k('200 cubic meters', /200 cubic meters/), k('of water', /of (fresh )?water/)], model: 'They said they needed two hundred cubic meters of fresh water.', audio: A('s3') },
+      { ask: 'What happened after you pumped the cargo water?', start: ['After we pumped…, we…'], keys: [k('after we pumped', /after we pumped/), k('we ran out of…', /ran out of/)], model: 'After we pumped the cargo water, we ran out of fresh water.', audio: A('s4') },
+      { ask: 'How much water were you supposed to have?', start: ['We were supposed to have…, but we only had…'], keys: [k('were supposed to have', /were supposed to have/), k('but we only had', /but we only had/), k('two days left', /2 days left/)], model: 'We were supposed to have extra water, but we only had two days left.', audio: A('s5') },
+      { ask: 'Who checked the quantity?', start: ['Nobody…, so I couldn’t…'], keys: [k('nobody checked it', /(nobody|no one) (went to )?check(ed)?/), k('I couldn’t prove', /couldn't prove/)], model: 'Nobody went to check it, so I couldn’t prove the real quantity.', audio: A('s6') },
+      { ask: 'What did you do then?', start: ['We called… and waited…'], keys: [k('we called the platform', /called the (platform|office|port)/), k('waited for two hours', /waited (for )?2 hours/)], model: 'We called the platform and waited for two hours.', audio: A('s7') },
+      { ask: 'What do you think happened?', start: ['The flow meter might have been…, because…'], keys: [k('might have been', /(might|must) have been/), k('because…', /because/)], model: 'The flow meter might have been wrong because it needs calibration.', audio: A('s8') }
+    ] },
+    { id: 'report', name: 'Report it to the captain', desc: 'Listen to the radio and say what they said.', bye: 'Now listen again and report everything without reading.', steps: [
+      { bubble: platform('l1', 'We need 200 cubic meters of fresh water.'), ask: 'Tell the captain.', start: ['Captain, they said…'], keys: [k('they said they needed', /said (that )?they needed/), k('200 cubic meters', /200 cubic meters/)], model: 'Captain, they said they needed two hundred cubic meters of fresh water.', audio: A('r1') },
+      { bubble: platform('l2', 'What time can you start?'), ask: 'Tell the captain.', start: ['They asked what time…'], keys: [k('they asked what time', /asked (me |us )?what time/), k('we could start', /we could start/)], model: 'They asked what time we could start.', audio: A('r2') },
+      { bubble: platform('l3', "Don't move the vessel."), ask: 'Tell the captain.', start: ['They told us not to…'], keys: [k('they told us not to', /told (me|us) not to/), k('move the vessel', /move the (vessel|ship|boat)/)], model: 'They told us not to move the vessel.', audio: A('r3') },
+      { bubble: platform('l4', "We don't have another hose."), ask: 'Tell the captain.', start: ['They said…'], keys: [k('they said they didn’t have', /said (that )?they didn't have/), k('another hose', /another (hose|house|hoes)/)], model: 'They said they didn’t have another hose.', audio: A('r4') },
+      { bubble: platform('l7', "The crane isn't working."), ask: 'Tell the captain.', start: ['They told me that…'], keys: [k('they told me that the crane', /(told (me|us)|said) (that )?the crane/), k('wasn’t working', /wasn't working/)], model: 'They told me that the crane wasn’t working.', audio: A('r5') },
+      { bubble: platform('l10', 'Is your crew ready?'), ask: 'Tell the captain.', start: ['They asked if…'], keys: [k('they asked if', /asked (me |us )?if/), k('our crew was ready', /(our|my|the) crew (was|were) ready/)], model: 'They asked if our crew was ready.', audio: A('r6') }
+    ] },
+    { id: 'happened', name: 'What do you think happened?', desc: 'Answer the captain with must have, might have and should have.', bye: 'Now explain another real problem in one minute.', steps: [
+      { bubble: captain('c1', 'The tank is empty. What do you think happened?'), ask: 'You are almost sure. Answer him.', start: ['We must have…'], keys: [k('must have', /must have/), k('a participle: pumped, left, sent…', /have (pumped|left|lost|sent|used|given|made|forgotten|taken|had)/)], model: 'We must have pumped more water than they asked for.', audio: A('h1') },
+      { bubble: captain('c2', 'Could it be the flow meter?'), ask: 'You aren’t sure. Give a reason.', start: ['It might have been…, because…'], keys: [k('it might have been', /might have been/), k('because…', /because/)], model: 'It might have been wrong, because it needs calibration.', audio: A('h2') },
+      { bubble: captain('c3', 'Was it your mistake?'), ask: 'Explain it in a good way.', start: ['I should have…, but…'], keys: [k('I should have', /should have/), k('a participle: taken, checked, called…', /should have (taken|checked|called|written|told|done|asked|stopped)/), k('but…', /\bbut\b/)], model: 'I should have taken soundings before the operation, but the weather was too bad.', audio: A('h3') },
+      { bubble: captain('c4', 'The door is open. What happened?'), ask: 'You didn’t see it, but you can see the result.', start: ['Somebody must have…'], keys: [k('somebody must have', /some(body|one) must have/), k('left, opened or forgotten', /have (left|opened|forgotten)/)], model: 'Somebody must have forgotten to close it.', audio: A('h4') },
+      { bubble: captain('c5', "The maintenance isn't done. Why?"), ask: 'Explain the reason and the right thing to do.', start: ['The ABs were…, but they should have…'], keys: [k('were tired, were busy…', /were (very |too |so )?(tired|busy|resting|sleeping)/), k('they should have + participle', /should have (told|done|finished|called|asked|started|said)/)], model: 'The ABs were tired after cargo operations, but they should have told me.', audio: A('h5') },
+      { bubble: captain('c6', 'What will you do next time?'), ask: 'Promise something you can do.', start: ['Next time, I’ll…'], keys: [k('next time', /next time/), k('I’ll…', /\bi('ll| will)\b/)], model: 'Next time, I’ll give clear instructions to the second mate.', audio: A('h6') }
+    ] },
+    { id: 'readback', name: 'Say it back', desc: 'Listen to the platform and repeat the important information.', bye: 'Do it again tomorrow and try not to open the words.', steps: [
+      { bubble: radio('b1', 'We need two hundred cubic meters of fresh water at six.'), ask: 'Say it back.', start: ['OK. You need…'], keys: [k('you need', /you need/), k('200 cubic meters', /200 cubic meters/), k('at six', /at 6/)], model: 'OK. You need two hundred cubic meters of fresh water at six.', audio: A('m1') },
+      { bubble: radio('b2', 'Come to the south side. The wind is thirty knots.'), ask: 'Say it back.', start: ['OK. We’re coming to…'], keys: [k('the south side', /south side/), k('thirty knots', /30 (knots|nuts|not)/)], model: 'OK. We’re coming to the south side. The wind is thirty knots.', audio: A('m2') },
+      { bubble: radio('b3', "Please wait at five hundred meters. We'll call you at nine fifteen."), ask: 'Say it back.', start: ['OK. We’ll wait at…, and you’ll call us at…'], keys: [k('wait at 500 meters', /wait at 500 meters/), k('you’ll call us', /call us/), k('at nine fifteen', /9 ?15/)], model: 'OK. We’ll wait at five hundred meters, and you’ll call us at nine fifteen.', audio: A('m3') },
+      { bubble: radio('b4', 'Please change to channel seventy-two.'), ask: 'Say it back.', start: ['OK. Changing to…'], keys: [k('channel 72', /channel (72|7 2|70 2)/)], model: 'OK. Changing to channel seventy-two.', audio: A('m4') },
+      { bubble: radio('b5', 'We have four containers and two baskets for you.'), ask: 'Say it back.', start: ['OK. You have…'], keys: [k('four containers', /(4|for) containers/), k('two baskets', /(2|to) baskets/)], model: 'OK. You have four containers and two baskets for us.', audio: A('m5') },
+      { bubble: radio('b6', "Stop the pump! There's a leak in the hose."), ask: 'Say it back.', start: ['OK. We’re stopping…'], keys: [k('stopping the pump', /stop(ping|ped)? the pump/), k('a leak in the hose', /(leak|lick|league) in the (hose|house)/)], model: 'OK. We’re stopping the pump. There’s a leak in the hose.', audio: A('m6') }
+    ] }
+  ];
+
+  var el = Sea.el, main = Sea.page({ kicker: 'Practice for your phone', title: 'Speak at sea', lead: 'Tap the microphone and speak. The page shows what it heard and gives you a good way to say it.' });
+  var host = el('div'); main.appendChild(host);
+  var leave = null;
+  function list() {
+    leave = null; Sea.busy(false); host.innerHTML = '';
+    var w = Sea.wrap(true), n = Sea.browserNote(); if (n) w.appendChild(n);
+    w.appendChild(el('h2', {}, 'Your homework'));
+    var hw = el('div'); w.appendChild(hw);
+    Sea.rounds(hw, 'speak', [{ id: 'homework', name: 'What did everybody say that night?', desc: 'Record one minute and send it to me.' }], homework);
+    w.appendChild(el('h2', {}, 'Four missions'));
+    var b = el('div'); w.appendChild(b);
+    Sea.rounds(b, 'speak', MISSIONS, open);
+    host.appendChild(w); window.scrollTo(0, 0);
+  }
+  function open(i) { leave = Sea.mission(host, MISSIONS[i], { key: 'speak:' + MISSIONS[i].id, back: list }); }
+
+  /* homework: slide 87 of the presentation */
+  var TALK = [['Captain', 'Where is the logbook?'], ['Mate', 'It’s in the office, Captain.'], ['Captain', 'Is the tank empty?'], ['Engineer', 'Yes. We don’t have any fresh water.'], ['Captain', 'Why is it empty?'], ['Engineer', 'I don’t know, Captain.'], ['Captain', 'Show me the last page.']];
+  var MODEL = 'The captain asked me where the logbook was. I told him it was in the office. Then he asked if the tank was empty. The engineer said we didn’t have any fresh water. The captain asked him why it was empty, and he said he didn’t know. In the end, the captain told me to show him the last page.';
+  function homework() {
+    Sea.busy(true); host.innerHTML = '';
+    var w = Sea.wrap(true), media = null; w.classList.add('quiz');
+    var c = el('div', { 'class': 'count' }), q = el('button', { type: 'button', 'class': 'link' }, 'Leave'); q.addEventListener('click', function () { if (media && media.state !== 'inactive') { media.onstop = null; media.stop(); media.stream.getTracks().forEach(function (t) { t.stop(); }); } Sea.stop(); list(); }); c.appendChild(q); c.appendChild(el('strong', {}, 'Homework')); c.appendChild(el('span', {}, 'one minute')); w.appendChild(c);
+    var n = Sea.browserNote(); if (n) w.appendChild(n);
+    w.appendChild(el('h2', {}, '1. Listen to that night again'));
+    var r = el('div', { 'class': 'bubble' }); r.appendChild(Sea.sayBtn(A('talk'), 'The conversation', false, 'Listen to the conversation'));
+    var t = el('button', { type: 'button', 'class': 'link' }, 'Show the words'); t.addEventListener('click', function () { t.replaceWith(el('div', {}, TALK.map(function (x) { return '<p style="font-size:18px;margin:4px 0"><strong>' + x[0] + ':</strong> “' + x[1] + '”</p>'; }).join(''))); }); r.appendChild(t); w.appendChild(r);
+    w.appendChild(el('h2', {}, '2. Tell me what everybody said'));
+    w.appendChild(el('div', { 'class': 'start' }, ['The captain asked me…', 'I told him that…', 'Then he asked me if…', 'The engineer said that…', 'In the end, the captain told me to…'].map(function (x) { return '<p>' + x + '</p>'; }).join('')));
+    var out = el('div');
+    if (Sea.canRecord) {
+      var box = el('div', { 'class': 'micbox' }), b = el('button', { type: 'button', 'class': 'mic', 'aria-label': 'Record' }, Sea.icon.mic), st = el('p', { 'class': 'state', role: 'status' }, 'Tap to record');
+      box.appendChild(b); box.appendChild(st); w.appendChild(box);
+      var live = function (x, on) { x.classList.toggle('live', on); x.innerHTML = on ? Sea.icon.stop : Sea.icon.mic; };
+      b.addEventListener('click', function () {
+        if (media && media.state !== 'inactive') { media.stop(); return; }
+        Sea.stop(); out.innerHTML = '';
+        Sea.recordOnce(b, st, live, function (blob) { media = null; st.textContent = 'Tap to record again'; done(out, blob); }, function () { st.textContent = 'The microphone is blocked on this page.'; out.innerHTML = ''; out.appendChild(el('div', { 'class': 'note' }, '<p>No problem: read the five lines here, and send me a voice message on WhatsApp.</p>')); }, function (m) { media = m; }, 120);
+      });
+    } else w.appendChild(el('div', { 'class': 'note' }, '<p>This browser can’t record. Use the five lines here and send me a voice message on WhatsApp.</p>'));
+    w.appendChild(out);
+    w.appendChild(el('h2', {}, '3. Compare'));
+    var s = el('button', { type: 'button', 'class': 'btn wide' }, 'Show me a good way to say it');
+    s.addEventListener('click', function () { var m = el('div', { 'class': 'model' }); m.appendChild(Sea.sayBtn(A('talk-model'), MODEL)); m.appendChild(el('p', {}, MODEL)); s.replaceWith(m); });
+    w.appendChild(s); host.appendChild(w); Sea.toTop(w);
+  }
+  function done(out, blob) {
+    Sea.store.set('speak:homework', { s: 1 });
+    var ext = /mp4|m4a|aac/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm', type = ext === 'm4a' ? 'audio/mp4' : blob.type, url = URL.createObjectURL(blob), f = null;
+    try { f = new File([blob], 'my-homework.' + ext, { type: type }); } catch (e) { }
+    out.innerHTML = ''; out.appendChild(el('audio', { controls: true, src: url }));
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
+      var b = el('button', { type: 'button', 'class': 'btn main wide' }, 'Send it on WhatsApp'); b.addEventListener('click', function () { navigator.share({ files: [f] }).catch(function () { }); }); out.appendChild(b);
+      out.appendChild(el('p', { 'class': 'small' }, 'Choose WhatsApp and then our chat.'));
+    } else {
+      out.appendChild(el('a', { 'class': 'btn main wide', href: url, download: 'my-homework.' + ext }, 'Save the recording')); out.appendChild(el('p', { 'class': 'small' }, 'Then send me the file on WhatsApp, or record a voice message there.'));
+    }
+  }
+  function route() { var h = location.hash.slice(1), i = MISSIONS.map(function (m) { return m.id; }).indexOf(h); if (h === 'homework') homework(); else if (i > -1) open(i); else list(); }
+  window.addEventListener('hashchange', function () { if (leave) leave(); route(); });
+  route();
+})();
+</script>
+</body>
+</html>
