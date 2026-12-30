@@ -63,7 +63,7 @@
     var w = Sea.wrap(true), n = Sea.browserNote(); if (n) w.appendChild(n);
     w.appendChild(el('h2', {}, 'Your homework'));
     var hw = el('div'); w.appendChild(hw);
-    Sea.rounds(hw, 'speak', [{ id: 'homework', name: 'What did everybody say that night?', desc: 'Record one minute and send it to me.' }], homework);
+    Sea.rounds(hw, 'speak', HOMEWORK, homework);
     w.appendChild(el('h2', {}, 'Four missions'));
     var b = el('div'); w.appendChild(b);
     Sea.rounds(b, 'speak', MISSIONS, open);
@@ -71,19 +71,27 @@
   }
   function open(i) { leave = Sea.mission(host, MISSIONS[i], { key: 'speak:' + MISSIONS[i].id, back: list }); }
 
-  /* homework: slide 87 of the presentation */
+  /* homework from December 30: slides 87 and 88, and slides 101 and 102 of the presentation */
   var TALK = [['Captain', 'Where is the logbook?'], ['Mate', 'It’s in the office, Captain.'], ['Captain', 'Is the tank empty?'], ['Engineer', 'Yes. We don’t have any fresh water.'], ['Captain', 'Why is it empty?'], ['Engineer', 'I don’t know, Captain.'], ['Captain', 'Show me the last page.']];
   var MODEL = 'The captain asked me where the logbook was. I told him it was in the office. Then he asked if the tank was empty. The engineer said we didn’t have any fresh water. The captain asked him why it was empty, and he said he didn’t know. In the end, the captain told me to show him the last page.';
-  function homework() {
+  var PROBLEM = 'On our last trip, we had a problem with the maintenance on the main deck. The deck was very rusty, but nobody worked on it. The ABs must have been tired after the cargo operation. I gave them a break, and I went to sleep. When I woke up, the captain asked me why the work wasn’t done. The ABs shouldn’t have rested for six hours. They should have told me. It might have been my mistake too, because I didn’t tell the second mate. Next time, I’ll give the instructions to the second mate, and he’ll check the work.';
+  var HOMEWORK = [
+    { id: 'homework', name: 'What did everybody say that night?', desc: 'Record one minute and send it to me.', file: 'my-homework', first: '1. Listen to that night again', audio: 'talk', label: 'The conversation', words: TALK, then: '2. Tell me what everybody said',
+      start: ['The captain asked me…', 'I told him that…', 'Then he asked me if…', 'The engineer said that…', 'In the end, the captain told me to…'], modelAudio: 'talk-model', model: MODEL, more: 'Ready for more? Do it again with a different conversation from your work.' },
+    { id: 'problem', name: 'The problem on your last trip', desc: 'Explain the deck maintenance in one minute and send it to me.', file: 'my-problem', first: '1. The captain asks you', audio: 'c5', label: 'The captain', words: [['Captain', 'The maintenance isn’t done. Why?']], then: '2. Explain what happened',
+      start: ['On our last trip, we had a problem with…', 'The ABs must have been…, because…', 'It might have been…, but I’m not sure.', 'They should have… They shouldn’t have…', 'Next time, I’ll…'], modelAudio: 'problem-model', model: PROBLEM, more: 'Ready for more? Do it again with another problem from your work.' }
+  ];
+  function homework(k) {
+    var H = HOMEWORK[k || 0];
     Sea.busy(true); host.innerHTML = '';
     var w = Sea.wrap(true), media = null; w.classList.add('quiz');
     var c = el('div', { 'class': 'count' }), q = el('button', { type: 'button', 'class': 'link' }, 'Leave'); q.addEventListener('click', function () { if (media && media.state !== 'inactive') { media.onstop = null; media.stop(); media.stream.getTracks().forEach(function (t) { t.stop(); }); } Sea.stop(); list(); }); c.appendChild(q); c.appendChild(el('strong', {}, 'Homework')); c.appendChild(el('span', {}, 'one minute')); w.appendChild(c);
     var n = Sea.browserNote(); if (n) w.appendChild(n);
-    w.appendChild(el('h2', {}, '1. Listen to that night again'));
-    var r = el('div', { 'class': 'bubble' }); r.appendChild(Sea.sayBtn(A('talk'), 'The conversation', false, 'Listen to the conversation'));
-    var t = el('button', { type: 'button', 'class': 'link' }, 'Show the words'); t.addEventListener('click', function () { t.replaceWith(el('div', {}, TALK.map(function (x) { return '<p style="font-size:18px;margin:4px 0"><strong>' + x[0] + ':</strong> “' + x[1] + '”</p>'; }).join(''))); }); r.appendChild(t); w.appendChild(r);
-    w.appendChild(el('h2', {}, '2. Tell me what everybody said'));
-    w.appendChild(el('div', { 'class': 'start' }, ['The captain asked me…', 'I told him that…', 'Then he asked me if…', 'The engineer said that…', 'In the end, the captain told me to…'].map(function (x) { return '<p>' + x + '</p>'; }).join('')));
+    w.appendChild(el('h2', {}, H.first));
+    var r = el('div', { 'class': 'bubble' }); r.appendChild(Sea.sayBtn(A(H.audio), H.label, false, 'Listen'));
+    var t = el('button', { type: 'button', 'class': 'link' }, 'Show the words'); t.addEventListener('click', function () { t.replaceWith(el('div', {}, H.words.map(function (x) { return '<p style="font-size:18px;margin:4px 0"><strong>' + x[0] + ':</strong> “' + x[1] + '”</p>'; }).join(''))); }); r.appendChild(t); w.appendChild(r);
+    w.appendChild(el('h2', {}, H.then));
+    w.appendChild(el('div', { 'class': 'start' }, H.start.map(function (x) { return '<p>' + x + '</p>'; }).join('')));
     var out = el('div');
     if (Sea.canRecord) {
       var box = el('div', { 'class': 'micbox' }), b = el('button', { type: 'button', 'class': 'mic', 'aria-label': 'Record' }, Sea.icon.mic), st = el('p', { 'class': 'state', role: 'status' }, 'Tap to record');
@@ -92,28 +100,28 @@
       b.addEventListener('click', function () {
         if (media && media.state !== 'inactive') { media.stop(); return; }
         Sea.stop(); out.innerHTML = '';
-        Sea.recordOnce(b, st, live, function (blob) { media = null; st.textContent = 'Tap to record again'; done(out, blob); }, function () { st.textContent = 'The microphone is blocked on this page.'; out.innerHTML = ''; out.appendChild(el('div', { 'class': 'note' }, '<p>No problem: read the five lines here, and send me a voice message on WhatsApp.</p>')); }, function (m) { media = m; }, 120);
+        Sea.recordOnce(b, st, live, function (blob) { media = null; st.textContent = 'Tap to record again'; done(out, blob, H); }, function () { st.textContent = 'The microphone is blocked on this page.'; out.innerHTML = ''; out.appendChild(el('div', { 'class': 'note' }, '<p>No problem: read the five lines here, and send me a voice message on WhatsApp.</p>')); }, function (m) { media = m; }, 120);
       });
     } else w.appendChild(el('div', { 'class': 'note' }, '<p>This browser can’t record. Use the five lines here and send me a voice message on WhatsApp.</p>'));
     w.appendChild(out);
     w.appendChild(el('h2', {}, '3. Compare'));
     var s = el('button', { type: 'button', 'class': 'btn wide' }, 'Show me a good way to say it');
-    s.addEventListener('click', function () { var m = el('div', { 'class': 'model' }); m.appendChild(Sea.sayBtn(A('talk-model'), MODEL)); m.appendChild(el('p', {}, MODEL)); s.replaceWith(m); });
-    w.appendChild(s); host.appendChild(w); Sea.toTop(w);
+    s.addEventListener('click', function () { var m = el('div', { 'class': 'model' }); m.appendChild(Sea.sayBtn(A(H.modelAudio), H.model)); m.appendChild(el('p', {}, H.model)); s.replaceWith(m); });
+    w.appendChild(s); w.appendChild(el('p', { 'class': 'small' }, H.more)); host.appendChild(w); Sea.toTop(w);
   }
-  function done(out, blob) {
-    Sea.store.set('speak:homework', { s: 1 });
+  function done(out, blob, H) {
+    Sea.store.set('speak:' + H.id, { s: 1 });
     var ext = /mp4|m4a|aac/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm', type = ext === 'm4a' ? 'audio/mp4' : blob.type, url = URL.createObjectURL(blob), f = null;
-    try { f = new File([blob], 'my-homework.' + ext, { type: type }); } catch (e) { }
+    try { f = new File([blob], H.file + '.' + ext, { type: type }); } catch (e) { }
     out.innerHTML = ''; out.appendChild(el('audio', { controls: true, src: url }));
     if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
       var b = el('button', { type: 'button', 'class': 'btn main wide' }, 'Send it on WhatsApp'); b.addEventListener('click', function () { navigator.share({ files: [f] }).catch(function () { }); }); out.appendChild(b);
       out.appendChild(el('p', { 'class': 'small' }, 'Choose WhatsApp and then our chat.'));
     } else {
-      out.appendChild(el('a', { 'class': 'btn main wide', href: url, download: 'my-homework.' + ext }, 'Save the recording')); out.appendChild(el('p', { 'class': 'small' }, 'Then send me the file on WhatsApp, or record a voice message there.'));
+      out.appendChild(el('a', { 'class': 'btn main wide', href: url, download: H.file + '.' + ext }, 'Save the recording')); out.appendChild(el('p', { 'class': 'small' }, 'Then send me the file on WhatsApp, or record a voice message there.'));
     }
   }
-  function route() { var h = location.hash.slice(1), i = MISSIONS.map(function (m) { return m.id; }).indexOf(h); if (h === 'homework') homework(); else if (i > -1) open(i); else list(); }
+  function route() { var h = location.hash.slice(1), i = MISSIONS.map(function (m) { return m.id; }).indexOf(h); if (h === 'homework') homework(0); else if (h === 'problem') homework(1); else if (i > -1) open(i); else list(); }
   window.addEventListener('hashchange', function () { if (leave) leave(); route(); });
   route();
 })();
